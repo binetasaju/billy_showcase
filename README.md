@@ -15,7 +15,7 @@ An AI-powered Android app that splits shared bills fairly, item by item, and set
 ![Firebase](https://img.shields.io/badge/Firebase-Firestore-FFCA28?style=flat-square&logo=firebase&logoColor=black)
 ![Tests](https://img.shields.io/badge/Tests-346_passing-2EA44F?style=flat-square&logo=jest&logoColor=white)
 
-### [▶ Watch the demo](https://drive.google.com/file/d/1MclNf752VtuSVBNFuuoakmtrRAYKszv6/view?usp=sharing) · [📲 Download the APK](../../releases) · [📐 Design docs](docs/design/README.md)
+### [▶ Watch the demo](https://drive.google.com/file/d/1MclNf752VtuSVBNFuuoakmtrRAYKszv6/view?usp=sharing) · [📐 Design docs](docs/design/README.md)
 
 </div>
 
