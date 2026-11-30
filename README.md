@@ -66,12 +66,12 @@
   <tr>
     <td align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/firebase/firebase-original.svg" width="34" alt="Firebase" title="Firebase Auth · Firestore · Hosting" /></td>
     <td align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/googlecloud/googlecloud-original.svg" width="34" alt="Google Cloud" title="Gemini · ML Kit" /></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vercel/vercel-original.svg" width="34" alt="Vercel" title="Vercel serverless API" /></td>
+    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/vercel/ffffff" /><img src="https://cdn.simpleicons.org/vercel/000000" width="34" alt="Vercel" title="Vercel serverless API" /></picture></td>
     <td align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" width="34" alt="Node.js" title="Node.js" /></td>
   </tr>
   <tr>
     <td align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/jest/jest-plain.svg" width="34" alt="Jest" title="Jest (346 tests)" /></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/gradle/gradle-original.svg" width="34" alt="Gradle" title="Gradle · R8" /></td>
+    <td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/gradle/ffffff" /><img src="https://cdn.simpleicons.org/gradle/02303A" width="34" alt="Gradle" title="Gradle · R8" /></picture></td>
     <td align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" width="34" alt="JavaScript" title="JavaScript" /></td>
     <td align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" width="34" alt="Git" title="Git" /></td>
   </tr>
