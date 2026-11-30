@@ -2,7 +2,7 @@
 
 <img src="assets/billy-icon.png" alt="Billy" width="100" />
 
-# Billy
+# Billy · Showcase
 
 **Scan a bill. Split by item. Pay your share.**
 
@@ -19,7 +19,10 @@ An AI-powered Android app that splits shared bills fairly, item by item, and set
 
 </div>
 
-> This is Billy's public project page. The source code is private; a code walkthrough is available on request ([contact](#-contact)).
+> [!IMPORTANT]
+> **This is a showcase repository, not Billy's source code.**
+> It contains the project overview, demo and design documents only. The actual app's code lives in a separate **private** repository.
+> Want a code walkthrough? [Get in touch](#-contact).
 
 ## How it works
 
