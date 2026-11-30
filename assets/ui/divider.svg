@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="24" viewBox="0 0 1200 24">
+  <defs>
+    <linearGradient id="base" x1="0" x2="1">
+      <stop offset="0" stop-color="#065F46" stop-opacity="0"/>
+      <stop offset="0.15" stop-color="#065F46"/>
+      <stop offset="0.5" stop-color="#10B981"/>
+      <stop offset="0.85" stop-color="#065F46"/>
+      <stop offset="1" stop-color="#065F46" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0" x2="1">
+      <stop offset="0" stop-color="#A7F3D0" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ECFDF5"/>
+      <stop offset="1" stop-color="#A7F3D0" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="track"><rect x="0" y="10" width="1200" height="4" rx="2"/></clipPath>
+  </defs>
+  <rect x="0" y="10" width="1200" height="4" rx="2" fill="url(#base)"/>
+  <g clip-path="url(#track)">
+    <rect y="8" width="260" height="8" fill="url(#spark)">
+      <animate attributeName="x" from="-260" to="1200" dur="3.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect y="8" width="160" height="8" fill="url(#spark)" opacity="0.6">
+      <animate attributeName="x" from="1200" to="-160" dur="4.6s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <g fill="#10B981">
+    <circle cx="600" cy="12" r="5"><animate attributeName="r" values="4;7;4" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.5;1" dur="1.6s" repeatCount="indefinite"/></circle>
+    <circle cx="560" cy="12" r="2.5"/><circle cx="640" cy="12" r="2.5"/>
+  </g>
+</svg>

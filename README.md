@@ -1,34 +1,110 @@
-<div align="center">
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:065F46,100:10B981&height=230&section=header&text=Billy&fontSize=80&fontColor=ffffff&animation=twinkling&desc=Every%20Bill%20Matters.&descSize=20&descAlignY=62&fontAlignY=38" alt="Billy — Every Bill Matters" />
+</p>
 
-<img src="assets/billy-process.gif" alt="Billy in pixels: snap the receipt, AI reads it, split by item, everyone pays, done" height="160" align="middle" />
-&nbsp;&nbsp;&nbsp;&nbsp;
-<img src="assets/billy-icon.png" alt="Billy" width="110" align="middle" />
+<h3 align="center">
+  <samp>
+    &gt; Hey there! Meet <b>Billy</b>, the app that splits bills <i>fairly</i>
+  </samp>
+</h3>
 
-# Billy · Showcase
+<p align="center">
+<samp>
+「 Scan a bill · Split by item · Pay your share over UPI 」
+</samp>
+</p>
 
-**Scan a bill. Split by item. Pay your share.**
+<p align="center">
+  <img src="https://img.shields.io/badge/showcase-repo-10B981?style=flat-square&logo=github" alt="Showcase repository" />
+  <img src="https://img.shields.io/badge/React_Native-0.81-61DAFB?style=flat-square&logo=react&logoColor=white" alt="React Native" />
+  <img src="https://img.shields.io/badge/Expo-54-000020?style=flat-square&logo=expo&logoColor=white" alt="Expo" />
+  <img src="https://img.shields.io/badge/AI-Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white" alt="Gemini" />
+  <img src="https://img.shields.io/badge/Firebase-Firestore-FFCA28?style=flat-square&logo=firebase&logoColor=black" alt="Firebase" />
+  <img src="https://img.shields.io/badge/tests-346_passing-2EA44F?style=flat-square&logo=jest&logoColor=white" alt="346 tests passing" />
+</p>
 
-An AI-powered Android app that splits shared bills fairly, item by item, and settles up over UPI.
-
-![React Native](https://img.shields.io/badge/React_Native-0.81-61DAFB?style=flat-square&logo=react&logoColor=white)
-![Expo](https://img.shields.io/badge/Expo-54-000020?style=flat-square&logo=expo&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Gemini](https://img.shields.io/badge/AI-Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-Firestore-FFCA28?style=flat-square&logo=firebase&logoColor=black)
-![Tests](https://img.shields.io/badge/Tests-346_passing-2EA44F?style=flat-square&logo=jest&logoColor=white)
-
-### [▶ Watch the demo](https://drive.google.com/file/d/1MclNf752VtuSVBNFuuoakmtrRAYKszv6/view?usp=sharing) · [📐 Design docs](docs/design/README.md)
-
-</div>
+<p align="center">
+  <img src="assets/billy-process.gif" alt="Billy in pixels: snap the receipt, AI reads it, split by item, everyone pays, done" height="170" align="middle" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/billy-icon.png" alt="Billy" width="120" align="middle" />
+</p>
 
 > [!IMPORTANT]
 > **This is a showcase repository, not Billy's source code.**
 > It contains the project overview, demo and design documents only. The actual app's code lives in a separate **private** repository.
 > Want a code walkthrough? [Get in touch](#-contact).
 
-## How it works
+<p align="center">
+  <img src="assets/ui/how-it-works.svg" width="92%" alt="How Billy works: snap, AI reads, review, split, share, pay" />
+</p>
 
-📸 **Snap** the receipt → 🤖 **AI reads** every item, tax and charge → ✏️ **Review** → ⚖️ **Split** equally, by item or custom → 🔗 **Share** one WhatsApp link → 💸 **Pay** by UPI in one tap → ⚡ everyone's phone **updates live**
+<p align="center">
+  <a href="https://drive.google.com/file/d/1MclNf752VtuSVBNFuuoakmtrRAYKszv6/view?usp=sharing"><img src="assets/ui/btn-demo.svg" width="28%" alt="Watch demo" /></a>
+  <a href="docs/design/README.md"><img src="assets/ui/btn-design.svg" width="28%" alt="Design docs" /></a>
+  <a href="#-contact"><img src="assets/ui/btn-contact.svg" width="28%" alt="Contact" /></a>
+</p>
+
+<p align="center"><img src="assets/ui/divider.svg" width="100%" alt="" /></p>
+
+# 🛠 Stack, Design & Numbers
+
+<table border="0" cellspacing="10" cellpadding="0">
+<tr>
+
+<td width="420" valign="top" align="center">
+
+<h3>🛠 Technologies</h3>
+<br>
+
+<table align="center" cellspacing="0" cellpadding="6">
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" width="34" alt="React Native" title="React Native" /></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" width="34" alt="TypeScript" title="TypeScript" /></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/kotlin/kotlin-original.svg" width="34" alt="Kotlin" title="Kotlin (UPI native module)" /></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/android/android-original.svg" width="34" alt="Android" title="Android" /></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/firebase/firebase-original.svg" width="34" alt="Firebase" title="Firebase Auth · Firestore · Hosting" /></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/googlecloud/googlecloud-original.svg" width="34" alt="Google Cloud" title="Gemini · ML Kit" /></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vercel/vercel-original.svg" width="34" alt="Vercel" title="Vercel serverless API" /></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" width="34" alt="Node.js" title="Node.js" /></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/jest/jest-plain.svg" width="34" alt="Jest" title="Jest (346 tests)" /></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/gradle/gradle-original.svg" width="34" alt="Gradle" title="Gradle · R8" /></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" width="34" alt="JavaScript" title="JavaScript" /></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" width="34" alt="Git" title="Git" /></td>
+  </tr>
+</table>
+
+<sub>React Native · Expo · TypeScript · Kotlin · Gemini · ML Kit · Firestore · Vercel · Jest</sub>
+
+</td>
+
+<td width="260" valign="top" align="center">
+
+<h3>📐 Design Docs</h3>
+<br>
+
+<a href="docs/design/README.md">
+  <img src="assets/ui/panel-design-docs.svg" width="220" alt="Design docs: HLD with 8 diagrams, LLD with 10 sequence diagrams" />
+</a>
+
+</td>
+
+<td width="260" valign="top" align="center">
+
+<h3>📊 By the Numbers</h3>
+<br>
+
+<img src="assets/ui/panel-numbers.svg" width="220" alt="346 automated tests, 18 design diagrams, 0 API keys in the app, ₹0 payment fees" />
+
+</td>
+
+</tr>
+</table>
+
+<p align="center"><img src="assets/ui/divider.svg" width="100%" alt="" /></p>
 
 <sub>Click a section to expand it.</sub>
 
@@ -86,17 +162,6 @@ More diagrams: [High-Level Design](docs/design/HLD.md) · [Low-Level Design (10 
 </details>
 
 <details>
-<summary><b>🧰 Tech stack</b></summary>
-<br>
-
-- **App:** React Native · Expo · Expo Router · TypeScript · Kotlin (UPI native module)
-- **AI:** Google Gemini · ML Kit text recognition · document scanner
-- **Backend:** Vercel serverless · Firebase Auth · Cloud Firestore · Firebase Hosting
-- **Quality & release:** Jest (346 tests) · Firestore emulator tests · R8 · EAS over-the-air updates
-
-</details>
-
-<details>
 <summary><b>👩‍💻 My contributions</b></summary>
 <br>
 
@@ -113,8 +178,67 @@ Solo project, end to end: the idea, UX and branding, every screen, the AI pipeli
 
 </details>
 
-## 📬 Contact
+<p align="center"><img src="assets/ui/divider.svg" width="100%" alt="" /></p>
 
-**Bineta Saju** · [LinkedIn](https://www.linkedin.com/in/bineta-saju/) · [GitHub](https://github.com/binetasaju) · [Website](https://billy-ed9eb.web.app) · [☕ Buy me a coffee](https://buymeacoffee.com/bineta)
+<table width="100%" border="0" cellspacing="10" cellpadding="0">
+<tr>
 
-<div align="center"><sub>© 2026 Bineta Saju. All rights reserved. The Billy name, design and demo video may not be reused without permission.</sub></div>
+<td width="33%" valign="top">
+
+<h2>🤝 Open to</h2>
+
+<ul>
+  <li>Feedback from people who split bills</li>
+  <li>Code walkthroughs for recruiters</li>
+  <li>Collaborating on fintech &amp; AI apps</li>
+</ul>
+
+</td>
+
+<td width="34%" align="center" valign="middle">
+  <img src="assets/billy-process.gif" width="150" alt="Billy pixel animation" />
+</td>
+
+<td width="33%" valign="top" align="center">
+
+<h2>📬 Contact</h2>
+
+<br>
+
+<a href="https://www.linkedin.com/in/bineta-saju/">
+  <img src="https://img.shields.io/badge/linkedin-bineta--saju-0A66C2?style=for-the-badge&logo=linkedin" alt="LinkedIn" />
+</a>
+<br><br>
+
+<a href="https://billy-ed9eb.web.app">
+  <img src="https://img.shields.io/badge/website-billy-059669?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Billy website" />
+</a>
+<br><br>
+
+<a href="https://github.com/binetasaju">
+  <img src="https://img.shields.io/badge/github-binetasaju-181717?style=for-the-badge&logo=github" alt="GitHub" />
+</a>
+<br><br>
+
+<a href="https://buymeacoffee.com/bineta">
+  <img src="https://img.shields.io/badge/buy_me_a-coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee" />
+</a>
+
+</td>
+
+</tr>
+</table>
+
+<p align="center"><img src="assets/ui/divider.svg" width="100%" alt="" /></p>
+
+<p align="center">
+⚡ Every bill matters. Every share should be fair.
+</p>
+
+<p align="center">
+  <sub>© 2026 Bineta Saju. All rights reserved. The Billy name, design and demo video may not be reused without permission.</sub>
+</p>
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:10B981,100:065F46&height=110&section=footer" alt="" />
+</p>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="280" viewBox="0 0 240 280">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#03140F"/><stop offset="1" stop-color="#064E3B"/></linearGradient>
+    <style>
+      .m { font-family: Consolas, 'SFMono-Regular', Menlo, 'Courier New', monospace; }
+      .big { fill: #ECFDF5; font-size: 26px; font-weight: 700; }
+      .lbl { fill: #A7F3D0; font-size: 11.5px; }
+      .row { opacity: 0; animation: in 6s ease-out infinite; }
+      .r2 { animation-delay: .35s; } .r3 { animation-delay: .7s; } .r4 { animation-delay: 1.05s; }
+      @keyframes in { 0% { opacity: 0; transform: translateX(-8px); } 8%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="238" height="278" rx="16" fill="url(#bg)" stroke="#10B981" stroke-opacity="0.6"/>
+  <text x="20" y="32" class="m" fill="#A7F3D0" font-size="12" letter-spacing="2">// BY THE NUMBERS</text>
+  <g class="m">
+    <g class="row r1"><text x="20" y="80" class="big">346</text><text x="96" y="78" class="lbl">automated tests</text></g>
+    <g class="row r2"><text x="20" y="134" class="big">18</text><text x="96" y="132" class="lbl">design diagrams</text></g>
+    <g class="row r3"><text x="20" y="188" class="big">0</text><text x="96" y="186" class="lbl">API keys in the app</text></g>
+    <g class="row r4"><text x="20" y="242" class="big">₹0</text><text x="96" y="240" class="lbl">payment fees</text></g>
+  </g>
+  <g stroke="#10B981" stroke-opacity="0.25"><line x1="20" y1="100" x2="220" y2="100"/><line x1="20" y1="154" x2="220" y2="154"/><line x1="20" y1="208" x2="220" y2="208"/></g>
+</svg>
