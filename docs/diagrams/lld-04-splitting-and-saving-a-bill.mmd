@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    actor Creator
+    participant Rev as review-items
+    participant Ppl as participants
+    participant Spl as split screen<br/>(equal / item-wise / custom)
+    participant Calc as calculateSettlement
+    participant Save as saveSplit
+    participant GS as groupStore
+    participant BSy as billSync
+    participant FS as Firestore
+
+    Creator->>Rev: fix items, prices, charges
+    Rev->>Ppl: next
+    Creator->>Ppl: add people (contacts, saved group, Billy user by email)
+    Ppl->>Spl: choose split method
+    Creator->>Spl: assign items / amounts
+    Spl->>Calc: calculateSettlement(bill, people, method)
+    Note over Calc: per-person item totals<br/>+ proportional tax & service charge<br/>→ payments: each person → payer
+    Calc-->>Spl: shares + settlement transactions
+    Creator->>Spl: Save
+    Spl->>Save: saveSplit(...)
+    Save->>GS: createGroup / updateGroup (status derived)
+    GS->>GS: persist to AsyncStorage, notify screens
+    GS->>BSy: save(bill)
+    BSy->>FS: batch write
+    Note over FS: bills/{id} (memberUids, participantUids, inviteCode)<br/>bills/{id}/payments/{from__to} status=pending<br/>invites/{code} (title, names, linked)
+    Save-->>Spl: billId → /group/{id}

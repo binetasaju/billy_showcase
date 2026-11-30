@@ -1,0 +1,20 @@
+flowchart LR
+    subgraph Client
+        APPX[Billy app]
+    end
+    subgraph Google
+        AUTHX[Firebase Auth]
+        RULES{{Firestore security rules}}
+        FSX[(Firestore)]
+    end
+    subgraph Vercel
+        APIX[/api/gemini/]
+    end
+    GEMX[Gemini]
+
+    APPX -- "sign in" --> AUTHX
+    AUTHX -- "ID token" --> APPX
+    APPX -- "read / write with token" --> RULES --> FSX
+    APPX -- "Bearer ID token" --> APIX
+    APIX -- "verify token signature<br/>with Google public keys" --> APIX
+    APIX -- "allow-listed model + server key" --> GEMX

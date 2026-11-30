@@ -1,0 +1,20 @@
+flowchart LR
+    U1([Bill creator]) --> APP
+    U2([Friends on the bill]) --> APP
+    U2 -. "taps shared link" .-> WEB
+
+    APP["Billy mobile app<br/>Android / iOS"]
+    WEB["Billy website<br/>Firebase Hosting"]
+    API["Billy API<br/>Vercel serverless"]
+    FB[("Firebase<br/>Auth + Firestore")]
+    GEM["Google Gemini<br/>receipt understanding"]
+    UPI["UPI apps<br/>GPay / PhonePe / Paytm"]
+    EAS["Expo EAS Update<br/>over-the-air updates"]
+
+    APP -- "sign-in, bills, payments" --> FB
+    APP -- "receipt text + photo" --> API
+    API -- "verified request + server key" --> GEM
+    API -- "verify ID token" --> FB
+    APP -- "upi://pay intent" --> UPI
+    WEB -- "Open in Billy / App Links" --> APP
+    EAS -- "JS bundle updates" --> APP

@@ -1,0 +1,65 @@
+erDiagram
+    USERS ||--o{ USER_GROUPS : owns
+    USERS ||--o| EMAILS : "looked up by"
+    BILLS ||--|{ PAYMENTS : has
+    BILLS ||--o| INVITES : "shared via"
+    SHARED_GROUPS ||--o| GROUP_INVITES : "shared via"
+    USERS }o--o{ BILLS : "member of (memberUids)"
+
+    USERS {
+        string authUid PK
+        string name
+        string email
+        string phone
+        string upiId
+        string photoUrl
+    }
+    EMAILS {
+        string email PK
+        string uid
+    }
+    BILLS {
+        string billId PK
+        string title
+        string createdBy
+        string status "active | settled | closed"
+        number totalAmount
+        string splitMethod
+        map billSnapshot "items, charges"
+        array participants
+        map participantUids "participantId -> authUid"
+        array memberUids "who can read"
+        string inviteCode "secret in share link"
+    }
+    PAYMENTS {
+        string id PK
+        string fromId
+        string toId
+        number amount
+        string status "pending | paid | cancelled"
+        string paidAt
+        string paymentMethod "upi | cash | other"
+        string upiRef
+        string markedBy
+    }
+    INVITES {
+        string code PK
+        string billId
+        string title
+        array participants "names + linked flag"
+    }
+    USER_GROUPS {
+        string id PK
+        string name
+        array members
+    }
+    SHARED_GROUPS {
+        string id PK
+        string name
+        array members
+        string adminAuthUid
+    }
+    GROUP_INVITES {
+        string code PK
+        string groupId
+    }

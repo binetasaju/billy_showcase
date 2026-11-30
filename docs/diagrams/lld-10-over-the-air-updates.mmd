@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    participant Dev as Developer
+    participant EAS as EAS Update (expo.dev)
+    participant Phone as Installed Billy
+    participant Upd as expo-updates
+
+    Dev->>EAS: eas update --channel production
+    Note over EAS: bundle tagged runtimeVersion 1.0.0
+    Phone->>Upd: app launch
+    Upd->>EAS: check (channel=production, runtime=1.0.0)
+    alt newer compatible update
+        EAS-->>Upd: manifest + assets
+        Upd->>Upd: download in background
+        Note over Phone: current launch keeps old bundle<br/>(LAUNCH_WAIT_MS = 0)
+        Phone->>Upd: next launch → new bundle
+    else none, or different runtime
+        EAS-->>Upd: no update
+    end

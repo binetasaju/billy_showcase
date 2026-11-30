@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> Active: bill saved with pending payments
+    [*] --> Settled: nobody owes anything (solo bill)
+    Active --> Active: edit bill (only while nothing is paid)
+    Active --> Active: one payment marked paid
+    Active --> Settled: last pending payment marked paid
+    Active --> Closed: creator closes the bill (pending payments cancelled)
+    Active --> [*]: creator deletes
+    Settled --> [*]: creator deletes
+    Closed --> [*]: creator deletes

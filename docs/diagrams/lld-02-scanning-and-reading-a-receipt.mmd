@@ -1,0 +1,48 @@
+sequenceDiagram
+    autonumber
+    actor User
+    participant Home as Home / Preview
+    participant Scan as documentScanner
+    participant Ext as billExtraction
+    participant OCR as ocr + mlkitOcr
+    participant Parse as parseBill
+    participant Gem as gemini.ts
+    participant API as Billy API
+    participant Match as matchItems
+    participant Rec as reconcileBill
+    participant BS as billStore
+
+    User->>Home: Scan bill
+    Home->>Scan: scanReceipt()
+    alt scanner available
+        Scan-->>Home: cropped, flattened image URI
+    else unavailable or cancelled
+        Home->>Home: fall back to camera / gallery
+    end
+    User->>Home: Continue
+    Home->>Ext: extractBill(uri, onStage)
+    Ext-->>Home: onStage("reading")
+    Ext->>OCR: compress (1200px, JPEG 0.8) → base64
+    Ext->>OCR: ML Kit text recognition (on device)
+    OCR-->>Ext: raw text lines (+ optional blocks)
+    Ext-->>Home: onStage("building")
+    Ext->>Parse: parseBill(rawText, imageBase64)
+    Parse->>Gem: generateContent (responseSchema JSON)
+    Gem->>API: POST /api/gemini + Firebase ID token
+    API-->>Gem: Gemini response
+    alt 503 busy / 429 quota / timeout
+        Gem->>API: retry with backup model
+    end
+    alt Gemini unreachable
+        Parse->>Parse: offline parser on OCR text
+    end
+    Parse-->>Ext: ParsedBill (items, charges, printed total, isBill)
+    alt isBill == false
+        Ext-->>Home: ExtractionError("not a bill")
+    else a bill
+        Ext->>Match: match items to text positions
+        Ext->>Rec: reconcile charges with printed total
+        Rec-->>Ext: keep / drop GST lines, flag mismatch
+        Ext->>BS: save draft bill
+        Ext-->>Home: done → /review-items
+    end

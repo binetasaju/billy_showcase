@@ -1,0 +1,26 @@
+flowchart TD
+    A([Open Billy]) --> B{Signed in?}
+    B -- No --> L[Sign in<br/>email or Google] --> O[Onboarding<br/>name, UPI ID] --> H
+    B -- Yes --> H[Home]
+
+    H --> S[Scan / pick / import receipt]
+    S --> P[Preview<br/>crop, rotate, AI auto-crop]
+    P --> X[Read the bill<br/>OCR + Gemini]
+    X --> R[Review items<br/>fix names, prices, charges]
+    R --> PP[Add participants<br/>contacts, groups, Billy users]
+    PP --> M{Split method}
+    M -- Equal --> EQ[Equal split]
+    M -- Item-wise --> IW[Assign items to people]
+    M -- Custom --> CU[Custom amounts]
+    EQ & IW & CU --> SV[Save bill<br/>settlements calculated]
+    SV --> D[Bill details]
+
+    D --> SH[Share link on WhatsApp]
+    SH --> F([Friend taps link]) --> J[Join bill:<br/>pick which person you are]
+    J --> D2[Friend sees their share]
+    D2 --> PAY[Pay with UPI app]
+    PAY --> MP[Payment marked paid]
+    MP --> SYNC[Live update on every phone]
+    SYNC --> Q{All paid?}
+    Q -- Yes --> HIST[Bill moves to History]
+    Q -- No --> D

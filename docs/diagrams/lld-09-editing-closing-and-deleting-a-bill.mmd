@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    actor Creator
+    participant Sheet as "Something wrong?" sheet
+    participant GD as group/[id]
+    participant GS as groupStore
+    participant BSy as billSync
+    participant FS as Firestore
+
+    Creator->>Sheet: tap flag icon
+    alt no one has paid (canEditBill)
+        Creator->>Sheet: Edit bill
+        Sheet->>GD: open split flow in edit mode
+        GD->>GS: updateGroup (same id, new settlements)
+        GS->>BSy: save → batch rewrite bill + payments + invite
+    else someone has paid (canClose)
+        Creator->>Sheet: Close bill → confirm
+        GD->>GS: closeBill(id)
+        GS->>BSy: closeBill
+        BSy->>FS: batch: bill closed=true, pending payments → cancelled
+    end
+    opt Delete bill → confirm
+        GD->>GS: deleteGroup(id)
+        GS->>BSy: deleteBill
+        BSy->>FS: delete payments, invite, bill
+    end
+    Note over Sheet: Non-creators see "Tell {creator}"<br/>which opens the share sheet with a message

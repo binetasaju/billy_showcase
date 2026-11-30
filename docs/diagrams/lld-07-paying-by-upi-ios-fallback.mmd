@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    actor Payer
+    participant GD as group/[id]
+    participant UPIs as upi.openUpiPayment
+    participant L as Linking
+    participant Sheet as ActionSheetIOS
+    participant App as UPI app
+
+    Payer->>GD: Pay
+    GD->>GD: setActiveTx(pending)
+    GD->>UPIs: openUpiPayment(config)
+    loop GPay, PhonePe, Paytm
+        UPIs->>L: canOpenURL(gpay://upi/pay?… etc.)
+    end
+    alt exactly one installed
+        UPIs->>L: openURL(that app)
+    else several
+        UPIs->>Sheet: "Pay with" menu
+        Payer->>Sheet: pick app (or Cancel → return false)
+        UPIs->>L: openURL(picked)
+    else none, but upi:// opens
+        UPIs->>L: openURL(upi://…)
+    else nothing
+        UPIs->>UPIs: copy UPI ID + "No UPI app found"
+        UPIs-->>GD: false → clear activeTx
+    end
+    L->>App: open with amount filled in
+    Payer->>App: pay
+    Payer->>GD: return to Billy
+    GD->>Payer: "Did the payment go through?"
+    Payer->>GD: Yes → markSettlementPaid(…, "upi")

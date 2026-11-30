@@ -1,0 +1,48 @@
+flowchart TB
+    subgraph APP["Mobile app (Expo / React Native, TypeScript)"]
+        direction TB
+        subgraph UI["Screens (Expo Router)"]
+            TABS["Tabs<br/>Home · Groups · Pay Bills · History · Profile"]
+            FLOW["Bill flow<br/>Preview → Review items → Participants → Split"]
+            BILL["Bill details<br/>group/[id]"]
+            LINK["Link handlers<br/>bill/[id] · join/[id]"]
+        end
+
+        subgraph STORES["State stores (observable, AsyncStorage-backed)"]
+            GS[groupStore]
+            BS[billStore]
+            AS[authStore]
+            CGS[contactGroupStore]
+        end
+
+        subgraph SERVICES["Domain services (pure, unit-tested)"]
+            EXT["billExtraction<br/>OCR → parse → match"]
+            SET[calculateSettlement]
+            REC[reconcileBill]
+            UPIS["upi<br/>links + app chooser"]
+            STATS["monthlyStats / viewerStatus"]
+        end
+
+        subgraph CLOUD["Cloud adapters"]
+            SYNC["cloudSync<br/>on / off with session"]
+            BSYNC[billSync]
+            GSYNC[groupSync]
+            PROF[profiles]
+            DB["cloudDb<br/>thin Firestore interface"]
+        end
+
+        subgraph NATIVE["Native modules"]
+            MLK["ML Kit<br/>on-device OCR"]
+            SCAN["Document scanner"]
+            UPIM["UpiIntent<br/>Android, returns result"]
+        end
+    end
+
+    UI --> STORES
+    UI --> SERVICES
+    STORES <--> CLOUD
+    SERVICES --> NATIVE
+    CLOUD --> DB
+    DB --> FS[(Firestore)]
+    AS --> AUTH[Firebase Auth]
+    EXT --> API[Billy API] --> GEM[Gemini]

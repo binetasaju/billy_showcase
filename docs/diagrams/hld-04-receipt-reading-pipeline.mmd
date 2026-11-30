@@ -1,0 +1,17 @@
+flowchart LR
+    IMG[Receipt photo] --> CHK{File OK?}
+    CHK -- No --> ERR1[Ask to retake]
+    CHK -- Yes --> CMP["Compress<br/>max 1200px, JPEG 0.8"]
+    CMP --> OCR["ML Kit OCR<br/>on device, free, offline"]
+    CMP --> B64[Photo as base64]
+    OCR --> GEM
+    B64 --> GEM["Gemini via Billy API<br/>text + photo, one call<br/>structured JSON output"]
+    GEM -- "busy / quota" --> FB2[Backup model]
+    GEM -- "offline / failed" --> OFF[Offline parser]
+    GEM --> ISB{Is it a bill?}
+    FB2 --> ISB
+    OFF --> ISB
+    ISB -- No --> ERR2[Not a bill message]
+    ISB -- Yes --> MATCH["Match items to photo<br/>positions for highlighting"]
+    MATCH --> RECON["Reconcile with printed total<br/>drop GST lines already included"]
+    RECON --> STORE[billStore → Review screen]

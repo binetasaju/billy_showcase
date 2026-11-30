@@ -1,0 +1,30 @@
+sequenceDiagram
+    autonumber
+    actor User
+    participant Login as login.tsx
+    participant Auth as services/auth
+    participant FA as Firebase Auth
+    participant AS as authStore
+    participant CS as cloudSync
+    participant BSy as billSync
+    participant GSy as groupSync
+    participant FS as Firestore
+
+    User->>Login: Continue with Google / email
+    Login->>Auth: signIn()
+    Auth->>FA: signInWithCredential / signInWithEmailAndPassword
+    FA-->>Auth: Firebase user + ID token
+    Auth-->>AS: session saved
+    AS-->>CS: session changed (signed in)
+    CS->>FS: publishProfile users/{authUid}, emails/{email}
+    CS->>BSy: startBillSync(db, me)
+    BSy->>FS: listen bills where memberUids contains authUid
+    loop for each bill
+        BSy->>FS: listen bills/{id}/payments
+    end
+    CS->>GSy: startGroupSync(db, authUid)
+    GSy->>FS: listen users/{authUid}/groups + sharedGroups
+    CS->>FS: upload bills that exist only on this phone (once each)
+    FS-->>BSy: snapshots (incl. pending local writes)
+    BSy-->>CS: cloud bills
+    CS-->>AS: groupStore updated → screens re-render

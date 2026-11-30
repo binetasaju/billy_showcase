@@ -1,0 +1,8 @@
+flowchart LR
+    IMG[Receipt photo] --> OCR["On-device OCR<br/>ML Kit"]
+    IMG --> GEM
+    OCR --> GEM["Gemini<br/>text + photo → JSON"]
+    GEM -- "busy" --> BK[Backup model]
+    GEM -- "offline" --> OFF[Offline parser]
+    GEM & BK & OFF --> REC["Reconcile with<br/>printed total"]
+    REC --> REV[User review] --> SPLIT[Settlement engine]

@@ -1,0 +1,8 @@
+flowchart LR
+    DEV[Developer PC] -- "gradlew assembleRelease" --> APK["billy.apk<br/>arm64, R8-shrunk"]
+    APK -- "shared directly" --> PH[Android phones]
+    DEV -- "eas update --channel production" --> EASU[EAS Update]
+    EASU -- "checked on app launch" --> PH
+    DEV -- "vercel deploy" --> VER[Vercel: Billy API]
+    DEV -- "firebase deploy" --> HOST[Firebase Hosting + Firestore rules]
+    DEV -. "eas build -p ios (needs Apple account)" .-> IOS[iOS / TestFlight]

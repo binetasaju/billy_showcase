@@ -1,0 +1,40 @@
+sequenceDiagram
+    autonumber
+    actor Payer
+    participant GD as group/[id]
+    participant UPIs as upi.ts
+    participant Mod as UpiIntentModule.kt
+    participant PM as Android PackageManager
+    participant App as GPay / PhonePe / Paytm
+    participant Res as upiResult
+    participant GS as groupStore
+    participant FS as Firestore
+
+    Payer->>GD: Pay ₹420
+    GD->>UPIs: buildUpiUri(pa, pn, am, tn)
+    UPIs-->>GD: upi://pay?pa=…&am=420.00&cu=INR
+    GD->>Mod: pay(uri, "Pay with")
+    Mod->>PM: queryIntentActivities(uri)
+    alt apps listed
+        Mod->>App: startActivityForResult(chooser)
+    else none listed (some ColorOS / MIUI)
+        Mod->>App: startActivityForResult(intent) directly
+        alt ActivityNotFoundException
+            Mod-->>GD: launched=false
+            GD->>GD: copy UPI ID + "No UPI app found"
+        end
+    end
+    Payer->>App: enter UPI PIN
+    App-->>Mod: onActivityResult(response)
+    Mod-->>GD: { launched, resultCode, response }
+    GD->>Res: parseUpiResponse(response)
+    alt SUCCESS
+        GD->>GS: markSettlementPaid(…, "upi", txnRef)
+        GS->>FS: update payments/{id} status=paid, paidAt, upiRef, markedBy
+        GD->>GD: toast "Paid via UPI"
+    else FAILURE
+        GD->>GD: "Payment didn't go through"
+    else no clear answer
+        GD->>Payer: "Did the payment go through?"
+        Payer->>GD: Yes → markSettlementPaid
+    end

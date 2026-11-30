@@ -1,0 +1,43 @@
+sequenceDiagram
+    autonumber
+    actor Creator
+    actor Friend
+    participant GD as group/[id] (creator)
+    participant WA as WhatsApp
+    participant Web as billy-ed9eb.web.app
+    participant BL as bill/[id] (friend)
+    participant PI as pendingInvite
+    participant BSy as billSync
+    participant FS as Firestore
+    participant Rules as Security rules
+
+    Creator->>GD: Share link to everyone
+    GD->>WA: https://…/bill/{id}?c={inviteCode}
+    Friend->>WA: tap link
+    alt Billy installed (Android App Links)
+        WA->>BL: open bill/{id}?c=…
+    else not installed
+        WA->>Web: open page → "Open in Billy" / get the app
+    end
+    alt not signed in
+        BL->>PI: remember link
+        Friend->>BL: sign up / sign in
+        PI-->>BL: resume link
+    end
+    BL->>BSy: getInvite(code)
+    BSy->>FS: get invites/{code}
+    FS-->>BL: title + participant names (linked or not)
+    Friend->>BL: "I'm Priya"
+    BL->>BSy: joinBill(billId, code, pid)
+    BSy->>FS: update bills/{id} memberUids += me, participantUids.pid = me, joinCode, joinPid
+    FS->>Rules: isJoin()?
+    Note over Rules: code matches · adding only myself<br/>· exactly one unlinked participant
+    alt refused (join still applying)
+        Rules-->>BSy: permission denied
+        BSy->>BSy: retry listener 400ms, 800ms… (up to 8)
+    else allowed
+        Rules-->>FS: commit
+    end
+    FS-->>BSy: bill now visible (memberUids contains me)
+    BSy-->>BL: bill + payments loaded
+    BL->>BL: router.replace(/group/{id})

@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    participant App as gemini.ts (app)
+    participant FA as Firebase Auth (SDK)
+    participant API as backend/api/gemini.ts
+    participant Tok as lib/firebaseToken
+    participant GK as Google public keys
+    participant Gem as Gemini API
+
+    App->>FA: getIdToken()
+    FA-->>App: ID token
+    App->>API: POST /api/gemini { model, request } Authorization: Bearer token
+    API->>Tok: verify(token)
+    Tok->>GK: fetch signing certs (cached)
+    Tok-->>API: valid (aud = Billy project) or reject
+    alt token invalid
+        API-->>App: 401
+    else model not allow-listed
+        API-->>App: 400
+    else ok
+        API->>Gem: forward request with server API key
+        Gem-->>API: response
+        API-->>App: same status + body
+    end

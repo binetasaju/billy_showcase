@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    participant P1 as Friend's phone
+    participant FS as Firestore
+    participant Rules as Security rules
+    participant P2 as Creator's phone
+    participant GS2 as groupStore (creator)
+    participant UI2 as Screens (creator)
+
+    P1->>FS: update bills/{id}/payments/{from__to} status=paid
+    FS->>Rules: isMarkPaid()?
+    Note over Rules: was pending · only status fields change<br/>· markedBy = me · me is payer or payee
+    Rules-->>FS: allowed
+    FS-->>P1: local snapshot right away (pending write)
+    FS-->>P2: payments snapshot (listener)
+    P2->>GS2: mirror payment → deriveStatus()
+    GS2-->>UI2: "2 of 3 paid" / Settled
+    Note over UI2: Pay Bills, Home, History,<br/>and monthly totals update

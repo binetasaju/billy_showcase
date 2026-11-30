@@ -18,28 +18,7 @@ Billy splits a shared bill by item. You photograph the receipt, Billy reads it, 
 
 Who and what Billy talks to.
 
-```mermaid
-flowchart LR
-    U1([Bill creator]) --> APP
-    U2([Friends on the bill]) --> APP
-    U2 -. "taps shared link" .-> WEB
-
-    APP["Billy mobile app<br/>Android / iOS"]
-    WEB["Billy website<br/>Firebase Hosting"]
-    API["Billy API<br/>Vercel serverless"]
-    FB[("Firebase<br/>Auth + Firestore")]
-    GEM["Google Gemini<br/>receipt understanding"]
-    UPI["UPI apps<br/>GPay / PhonePe / Paytm"]
-    EAS["Expo EAS Update<br/>over-the-air updates"]
-
-    APP -- "sign-in, bills, payments" --> FB
-    APP -- "receipt text + photo" --> API
-    API -- "verified request + server key" --> GEM
-    API -- "verify ID token" --> FB
-    APP -- "upi://pay intent" --> UPI
-    WEB -- "Open in Billy / App Links" --> APP
-    EAS -- "JS bundle updates" --> APP
-```
+<p align="center"><img src="../diagrams/hld-01-system-context.png" alt="system context" /></p>
 
 | Actor / system | Role |
 |---|---|
@@ -59,56 +38,7 @@ flowchart LR
 
 The app is layered: screens → stores → services → cloud adapters. Screens never import Firebase directly.
 
-```mermaid
-flowchart TB
-    subgraph APP["Mobile app (Expo / React Native, TypeScript)"]
-        direction TB
-        subgraph UI["Screens (Expo Router)"]
-            TABS["Tabs<br/>Home · Groups · Pay Bills · History · Profile"]
-            FLOW["Bill flow<br/>Preview → Review items → Participants → Split"]
-            BILL["Bill details<br/>group/[id]"]
-            LINK["Link handlers<br/>bill/[id] · join/[id]"]
-        end
-
-        subgraph STORES["State stores (observable, AsyncStorage-backed)"]
-            GS[groupStore]
-            BS[billStore]
-            AS[authStore]
-            CGS[contactGroupStore]
-        end
-
-        subgraph SERVICES["Domain services (pure, unit-tested)"]
-            EXT["billExtraction<br/>OCR → parse → match"]
-            SET[calculateSettlement]
-            REC[reconcileBill]
-            UPIS["upi<br/>links + app chooser"]
-            STATS["monthlyStats / viewerStatus"]
-        end
-
-        subgraph CLOUD["Cloud adapters"]
-            SYNC["cloudSync<br/>on / off with session"]
-            BSYNC[billSync]
-            GSYNC[groupSync]
-            PROF[profiles]
-            DB["cloudDb<br/>thin Firestore interface"]
-        end
-
-        subgraph NATIVE["Native modules"]
-            MLK["ML Kit<br/>on-device OCR"]
-            SCAN["Document scanner"]
-            UPIM["UpiIntent<br/>Android, returns result"]
-        end
-    end
-
-    UI --> STORES
-    UI --> SERVICES
-    STORES <--> CLOUD
-    SERVICES --> NATIVE
-    CLOUD --> DB
-    DB --> FS[(Firestore)]
-    AS --> AUTH[Firebase Auth]
-    EXT --> API[Billy API] --> GEM[Gemini]
-```
+<p align="center"><img src="../diagrams/hld-02-architecture.png" alt="architecture" /></p>
 
 **Why this shape**
 - **Stores mirror the cloud.** Listeners write into `groupStore`, and screens re-render from the store. Firestore's offline cache queues writes, so the app works without internet.
@@ -119,34 +49,7 @@ flowchart TB
 
 ## 3. Main user journey
 
-```mermaid
-flowchart TD
-    A([Open Billy]) --> B{Signed in?}
-    B -- No --> L[Sign in<br/>email or Google] --> O[Onboarding<br/>name, UPI ID] --> H
-    B -- Yes --> H[Home]
-
-    H --> S[Scan / pick / import receipt]
-    S --> P[Preview<br/>crop, rotate, AI auto-crop]
-    P --> X[Read the bill<br/>OCR + Gemini]
-    X --> R[Review items<br/>fix names, prices, charges]
-    R --> PP[Add participants<br/>contacts, groups, Billy users]
-    PP --> M{Split method}
-    M -- Equal --> EQ[Equal split]
-    M -- Item-wise --> IW[Assign items to people]
-    M -- Custom --> CU[Custom amounts]
-    EQ & IW & CU --> SV[Save bill<br/>settlements calculated]
-    SV --> D[Bill details]
-
-    D --> SH[Share link on WhatsApp]
-    SH --> F([Friend taps link]) --> J[Join bill:<br/>pick which person you are]
-    J --> D2[Friend sees their share]
-    D2 --> PAY[Pay with UPI app]
-    PAY --> MP[Payment marked paid]
-    MP --> SYNC[Live update on every phone]
-    SYNC --> Q{All paid?}
-    Q -- Yes --> HIST[Bill moves to History]
-    Q -- No --> D
-```
+<p align="center"><img src="../diagrams/hld-03-main-user-journey.png" alt="main user journey" /></p>
 
 ---
 
@@ -154,25 +57,7 @@ flowchart TD
 
 Reading is split into two stages so the screen can show progress ("Extracting bill…" → "Building bill details…").
 
-```mermaid
-flowchart LR
-    IMG[Receipt photo] --> CHK{File OK?}
-    CHK -- No --> ERR1[Ask to retake]
-    CHK -- Yes --> CMP["Compress<br/>max 1200px, JPEG 0.8"]
-    CMP --> OCR["ML Kit OCR<br/>on device, free, offline"]
-    CMP --> B64[Photo as base64]
-    OCR --> GEM
-    B64 --> GEM["Gemini via Billy API<br/>text + photo, one call<br/>structured JSON output"]
-    GEM -- "busy / quota" --> FB2[Backup model]
-    GEM -- "offline / failed" --> OFF[Offline parser]
-    GEM --> ISB{Is it a bill?}
-    FB2 --> ISB
-    OFF --> ISB
-    ISB -- No --> ERR2[Not a bill message]
-    ISB -- Yes --> MATCH["Match items to photo<br/>positions for highlighting"]
-    MATCH --> RECON["Reconcile with printed total<br/>drop GST lines already included"]
-    RECON --> STORE[billStore → Review screen]
-```
+<p align="center"><img src="../diagrams/hld-04-receipt-reading-pipeline.png" alt="receipt reading pipeline" /></p>
 
 `reconcileBill` treats the printed total as the source of truth. Many Indian receipts print a GST breakdown for tax-inclusive prices. Counting those lines as extra charges would tax the bill twice.
 
@@ -182,73 +67,7 @@ flowchart LR
 
 ### Firestore
 
-```mermaid
-erDiagram
-    USERS ||--o{ USER_GROUPS : owns
-    USERS ||--o| EMAILS : "looked up by"
-    BILLS ||--|{ PAYMENTS : has
-    BILLS ||--o| INVITES : "shared via"
-    SHARED_GROUPS ||--o| GROUP_INVITES : "shared via"
-    USERS }o--o{ BILLS : "member of (memberUids)"
-
-    USERS {
-        string authUid PK
-        string name
-        string email
-        string phone
-        string upiId
-        string photoUrl
-    }
-    EMAILS {
-        string email PK
-        string uid
-    }
-    BILLS {
-        string billId PK
-        string title
-        string createdBy
-        string status "active | settled | closed"
-        number totalAmount
-        string splitMethod
-        map billSnapshot "items, charges"
-        array participants
-        map participantUids "participantId -> authUid"
-        array memberUids "who can read"
-        string inviteCode "secret in share link"
-    }
-    PAYMENTS {
-        string id PK
-        string fromId
-        string toId
-        number amount
-        string status "pending | paid | cancelled"
-        string paidAt
-        string paymentMethod "upi | cash | other"
-        string upiRef
-        string markedBy
-    }
-    INVITES {
-        string code PK
-        string billId
-        string title
-        array participants "names + linked flag"
-    }
-    USER_GROUPS {
-        string id PK
-        string name
-        array members
-    }
-    SHARED_GROUPS {
-        string id PK
-        string name
-        array members
-        string adminAuthUid
-    }
-    GROUP_INVITES {
-        string code PK
-        string groupId
-    }
-```
+<p align="center"><img src="../diagrams/hld-05-data-model.png" alt="data model" /></p>
 
 **Why payments are separate documents:** security rules can then say exactly who may change each one. Only the payer or payee can mark a payment paid, and only those fields can change.
 
@@ -260,18 +79,7 @@ erDiagram
 
 A bill's status is **derived from its payments**, never stored on its own:
 
-```mermaid
-stateDiagram-v2
-    [*] --> Active: bill saved with pending payments
-    [*] --> Settled: nobody owes anything (solo bill)
-    Active --> Active: edit bill (only while nothing is paid)
-    Active --> Active: one payment marked paid
-    Active --> Settled: last pending payment marked paid
-    Active --> Closed: creator closes the bill (pending payments cancelled)
-    Active --> [*]: creator deletes
-    Settled --> [*]: creator deletes
-    Closed --> [*]: creator deletes
-```
+<p align="center"><img src="../diagrams/hld-06-bill-lifecycle.png" alt="bill lifecycle" /></p>
 
 | Rule | Area |
 |---|---|
@@ -283,28 +91,7 @@ stateDiagram-v2
 
 ## 7. Security model
 
-```mermaid
-flowchart LR
-    subgraph Client
-        APPX[Billy app]
-    end
-    subgraph Google
-        AUTHX[Firebase Auth]
-        RULES{{Firestore security rules}}
-        FSX[(Firestore)]
-    end
-    subgraph Vercel
-        APIX[/api/gemini/]
-    end
-    GEMX[Gemini]
-
-    APPX -- "sign in" --> AUTHX
-    AUTHX -- "ID token" --> APPX
-    APPX -- "read / write with token" --> RULES --> FSX
-    APPX -- "Bearer ID token" --> APIX
-    APIX -- "verify token signature<br/>with Google public keys" --> APIX
-    APIX -- "allow-listed model + server key" --> GEMX
-```
+<p align="center"><img src="../diagrams/hld-07-security-model.png" alt="security model" /></p>
 
 - **No secrets in the app.** The Gemini key lives only on Vercel. The Firebase config in the app is public by design; the security rules protect the data.
 - **Bills** are readable only by accounts in `memberUids`. Only the creator edits or deletes a bill.
@@ -317,16 +104,7 @@ flowchart LR
 
 ## 8. Deployment and releases
 
-```mermaid
-flowchart LR
-    DEV[Developer PC] -- "gradlew assembleRelease" --> APK["billy.apk<br/>arm64, R8-shrunk"]
-    APK -- "shared directly" --> PH[Android phones]
-    DEV -- "eas update --channel production" --> EASU[EAS Update]
-    EASU -- "checked on app launch" --> PH
-    DEV -- "vercel deploy" --> VER[Vercel: Billy API]
-    DEV -- "firebase deploy" --> HOST[Firebase Hosting + Firestore rules]
-    DEV -. "eas build -p ios (needs Apple account)" .-> IOS[iOS / TestFlight]
-```
+<p align="center"><img src="../diagrams/hld-08-deployment-and-releases.png" alt="deployment and releases" /></p>
 
 | Change type | How it reaches users |
 |---|---|
