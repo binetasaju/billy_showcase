@@ -97,7 +97,7 @@
 <h3>📊 By the Numbers</h3>
 <br>
 
-<img src="assets/ui/panel-numbers.svg" width="220" alt="346 automated tests, 18 design diagrams, 0 API keys in the app, ₹0 payment fees" />
+<img src="assets/ui/panel-stats.svg" width="220" alt="346 automated tests, 18 design diagrams, 0 API keys in the app, ₹0 payment fees" />
 
 </td>
 
