@@ -10,7 +10,7 @@
 
 An AI-powered app for splitting shared bills fairly, item by item, and settling up over UPI.
 
-[Demo](#-demo) · [Screenshots](#-screenshots) · [Features](#-features) · [Architecture](#%EF%B8%8F-architecture) · [Design Docs](docs/design/README.md) · [Try it](#-try-billy)
+[Demo](#-demo) · [Features](#-features) · [Architecture](#%EF%B8%8F-architecture) · [Design Docs](docs/design/README.md) · [Try it](#-try-billy)
 
 <br />
 
@@ -31,7 +31,15 @@ An AI-powered app for splitting shared bills fairly, item by item, and settling 
 
 ## 🎬 Demo
 
-**[▶ Watch the Billy demo video](https://drive.google.com/file/d/1MclNf752VtuSVBNFuuoakmtrRAYKszv6/view?usp=sharing)**
+<div align="center">
+
+### [▶ Watch the demo video](https://drive.google.com/file/d/1MclNf752VtuSVBNFuuoakmtrRAYKszv6/view?usp=sharing)
+
+Scan a real bill → AI reads it → split by item → share → pay by UPI
+
+<sub>Plays in the browser on Google Drive · or download the [MP4 (21 MB)](demo/billy-demo.mp4?raw=true)</sub>
+
+</div>
 
 ---
 
@@ -49,18 +57,6 @@ Working it out by hand means reading the receipt line by line, adding up each pe
 4. **Split:** equally, item by item, or with custom amounts. Shared items divide automatically.
 5. **Share:** send one link on WhatsApp. Friends join and see only their own share.
 6. **Settle:** everyone pays by UPI in one tap, and payments update live on every phone.
-
----
-
-## 📱 Screenshots
-
-| Home | Scan & review | Split by item |
-|:---:|:---:|:---:|
-| <img src="screenshots/home.png" width="240" /> | <img src="screenshots/review.png" width="240" /> | <img src="screenshots/split.png" width="240" /> |
-
-| Bill & payments | Pay bills | History |
-|:---:|:---:|:---:|
-| <img src="screenshots/bill.png" width="240" /> | <img src="screenshots/pay.png" width="240" /> | <img src="screenshots/history.png" width="240" /> |
 
 ---
 
