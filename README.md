@@ -35,7 +35,7 @@ An AI-powered app for splitting shared bills fairly, item by item, and settling 
 
 ### [▶ Watch the demo video](https://drive.google.com/file/d/1MclNf752VtuSVBNFuuoakmtrRAYKszv6/view?usp=sharing)
 
-Scan a real bill → AI reads it → split by item → share → pay by UPI
+A walkthrough of Billy in action
 
 <sub>Plays in the browser on Google Drive · or download the [MP4 (21 MB)](demo/billy-demo.mp4?raw=true)</sub>
 
@@ -226,6 +226,6 @@ iOS: the app is built for iPhone too, but not yet distributed (it needs an Apple
 
 *Every bill matters. Every share should be fair.*
 
-<sub>© 2026 Bineta Saju. All rights reserved. The Billy name, design and screenshots may not be reused without permission.</sub>
+<sub>© 2026 Bineta Saju. All rights reserved. The Billy name, design and demo video may not be reused without permission.</sub>
 
 </div>
