@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="assets/billy-icon.png" alt="Billy" width="100" />
+<img src="assets/billy-process.gif" alt="Billy in pixels: snap the receipt, AI reads it, split by item, everyone pays, done" height="160" align="middle" />
+&nbsp;&nbsp;&nbsp;&nbsp;
+<img src="assets/billy-icon.png" alt="Billy" width="110" align="middle" />
 
 # Billy · Showcase
 
